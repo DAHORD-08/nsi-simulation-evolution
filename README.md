@@ -1,4 +1,4 @@
-### Simulation d'Évolution Biologique (Inspiré du Jeu de la Vie)
+# Simulation d'Évolution Biologique (Inspiré du Jeu de la Vie)
 Ce projet est une simulation de l'évolution cellulaire (de tuiles) développée en Python. Il permet de modéliser l'évolution d'une population de cellules (tuiles) sur une grille selon des règles prédéfinies, dans l'esprit du jeu de la vie.
 
 ## 🚀 Fonctionnalités
@@ -29,7 +29,7 @@ Ouvrez le dossier dans votre éditeur (VS Code, EduPython, Thonny...) et faites 
 
 
 ## 👥 Crédits
-Développeurs / Etudiants : 
+Etudiants : 
 ```python
 dev_team = [
     ["Rayan",   "Sacha",  "Killian", "Maxime"],
