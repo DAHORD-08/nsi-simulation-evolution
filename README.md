@@ -35,6 +35,6 @@ dev_team = [
     ["Lucas",   "Saël",   "Aleks",   "Saul-Anh"],
     ["Lorenso", "Alexis", "Adam",  "Antoine"]
 ]
-encadrement = {"Mme PAUVERS" : "Professeure de NSI", "Etablissement" : "Lycée Polyvalent Charles De Gaulles à Compiègne"}
-idees = {"Mr LEROY" : "Professeure de Maths", "Etablissement" : "Lycée Polyvalent Charles De Gaulles à Compiègne"}
+encadrement = {"Mme PAUVERS" : "Professeure de NSI", "Ecole" : "Lycée Polyvalent Charles De Gaulles à Compiègne"}
+idees = {"Mr LEROY" : "Professeure de Maths", "Ecole" : "Lycée Polyvalent Charles De Gaulles à Compiègne"}
 ```
