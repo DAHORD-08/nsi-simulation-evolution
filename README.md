@@ -1,5 +1,5 @@
-# Simulation d'Évolution Biologique (Inspiré du Jeu de la Vie)
-Ce projet est une simulation de l'évolution cellulaire (de tuiles) développée en Python. Il permet de modéliser l'évolution d'une population de cellules (tuiles) sur une grille selon des règles prédéfinies, dans l'esprit du jeu de la vie.
+# Simulation d'Évolution (Inspiré du Jeu de la Vie)
+Ce projet est une simulation de l'évolution (de tuiles) développée en Python. Il permet de modéliser l'évolution d'une population de cellules (tuiles) sur une grille selon des règles prédéfinies, dans l'esprit du jeu de la vie.
 
 ## 🚀 Fonctionnalités
 (rien pour le moment XD)
@@ -15,10 +15,10 @@ Pour collaborer sur ce projet sans utiliser la ligne de commande :
 ### 2. Espace de travail (À faire à chaque fois / séance)
 
 **Étape 1 : Récupérer les mises à jour (IMPORTANT !!!)**
-Avant de commencer, cliquez sur **Fetch origin** (en haut). Si le bouton devient **Pull origin** c'est qu'il y a des modifications, cliquez dessus pour récupérer le travail des autres.
+- Avant de commencer, cliquez sur **Fetch origin** (en haut). Si le bouton devient **Pull origin** c'est qu'il y a des modifications, cliquez dessus pour récupérer le travail des autres.
 
 **Étape 2 : Coder**
-Ouvrez le dossier dans votre éditeur (VS Code, EduPython, Thonny...) et faites vos modifications ; GitHub Desktop les ddétectera automatiquement.
+- Ouvrez le dossier dans votre éditeur (VS Code, EduPython, Thonny...) et faites vos modifications ; GitHub Desktop les ddétectera automatiquement.
 
 
 **Étape 3 : Sauvegarder (Commit & Push)**
@@ -29,15 +29,12 @@ Ouvrez le dossier dans votre éditeur (VS Code, EduPython, Thonny...) et faites 
 
 
 ## 👥 Crédits
-Etudiants : 
 ```python
 dev_team = [
     ["Rayan",   "Sacha",  "Killian", "Maxime"],
     ["Lucas",   "Saël",   "Aleks",   "Saul-Anh"],
     ["Lorenso", "Alexis", "Adam",  "Antoine"]
 ]
+encadrement = {"Mme PAUVERS" : "Professeure de NSI", "Etablissement" : "Lycée Polyvalent Charles De Gaulles à Compiègne"}
+idees = {"Mr LEROY" : "Professeure de Maths", "Etablissement" : "Lycée Polyvalent Charles De Gaulles à Compiègne"}
 ```
-
-Encadrement : Mme PAUVERS - Professeure de NSI - Lycée Polyvalent Charles De Gaulles à Compiègne
-
-Idée : Mr LEROY - Professeur de Maths - Lycée Polyvalent Charles De Gaulles à Compiègne
