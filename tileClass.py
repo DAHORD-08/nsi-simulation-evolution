@@ -28,18 +28,43 @@ class Tile:
     def change_type(self,new_type): # change le type de la tuile
         self.type = new_type
 
+    def get_one_tile(self,where): # permet de recup une tuile (l'objet) en fonction de sa pos en str 'XX' : (T = Top / M = Mid / L = Left / R = Right)
+
+        if where == 'TL':
+            xy_tile = self.get_tiles_arround()[0]
+        if where == 'TM':
+            xy_tile = self.get_tiles_arround()[1]
+        if where == 'TR':
+            xy_tile = self.get_tiles_arround()[2]
+        if where == 'ML':
+            xy_tile = self.get_tiles_arround()[3]
+        if where == 'MR':
+            xy_tile = self.get_tiles_arround()[4]
+        if where == 'BL':
+            xy_tile = self.get_tiles_arround()[5]
+        if where == 'BM':
+            xy_tile = self.get_tiles_arround()[6]
+        if where == 'BR':
+            xy_tile = self.get_tiles_arround()[7]
+
+        for tile in tile_map_objects:
+            if tile.get_xy() == xy_tile:
+                return tile
+
+
+
 # ===========================================================================================
 
 tile_map_objects = [] # Liste d'objets (tiles)
 
 t1 = Tile("Ville",(0,0))
 t2 = Tile("Foret",(-1,1))
-t3 = Tile("Foret",(0,1))
-t4 = Tile("Foret",(1,1))
-t5 = Tile("Foret",(-1,0))
-t6 = Tile("Foret",(1,0))
-t7 = Tile("Foret",(-1,-1))
-t8 = Tile("Foret",(0,-1))
+t3 = Tile("Rien",(0,1))
+t4 = Tile("Rien",(1,1))
+t5 = Tile("Rien",(-1,0))
+t6 = Tile("Rien",(1,0))
+t7 = Tile("Rien",(-1,-1))
+t8 = Tile("Rien",(0,-1))
 t9 = Tile("Champs",(1,-1))
 
 tile_map_objects.append(t1)
@@ -54,14 +79,14 @@ tile_map_objects.append(t9)
 
 # ===========================================================================================
 
+# exemple : On viens recuperer les type de la case en haut à droite et celle en bas à gauche
 
-def get_tile_by_xy(xy): # Recuperer une tile par ses coos xy / type = tuple (x,y)
-    for tile in tile_map_objects:
-        if tile.get_xy() == xy:
-            return tile
+print(t1.get_one_tile("TL").get_type())
+print(t1.get_one_tile("BR").get_type())
 
-# exemple : On defini test au tuple des coos des cases autour de t1 puis on va chercher le type de la case en haut à gauche de t1 et celle en bas à droite
 
-test = t1.get_tiles_arround()
-print(get_tile_by_xy(test[0]).get_type())
-print(get_tile_by_xy(test[7]).get_type())
+
+
+
+
+
