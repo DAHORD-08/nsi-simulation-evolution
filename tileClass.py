@@ -6,6 +6,9 @@ class Tile:
         self.type = type
         self.xy = xy
 
+    def __repr__(self):
+        return str(self.type) + ' / ' + str(self.xy)
+
     def __str__(self):
         return str(self.type) + ' / ' + str(self.xy)
 
@@ -86,10 +89,3 @@ print(t1.get_one_tile("BR").get_type())
 
 # Deplacement de la tuile centrale à celle du mid bas puis vers celle du top droit de celle ci puis type de celle à la droite de cette nouvelle
 print(t1.get_one_tile("BM").get_one_tile("TR").get_one_tile("ML").get_type())
-
-
-
-
-
-
-
