@@ -3,7 +3,7 @@
 from tileClass import*
 from time import*
 from random import*
-
+from math import*
 
 def ajouter_champ(tile): # Ajoute un champs autour d'une case uniquement sur un case de foret
 
@@ -29,21 +29,18 @@ def analyse_richesse_du_sol(tile):
 
     tile_autour = tile.get_tiles_objects_arround()
     if tile.get_type() == 'Ville':
-        indice_richesse = 89
+        indice_richesse = 8
     if tile.get_type() == 'Champs':
-        indice_richesse = 94.5
+        indice_richesse = 8.5
     if tile.get_type() == 'Foret':
-        indice_richesse = 100
+        indice_richesse = 9
 
     for tile in tile_autour:
         if tile.get_type() == 'Champs':
-            indice_richesse -= 5.5
+            indice_richesse -= 0.5
         if tile.get_type() == 'Ville':
-            indice_richesse -= 11
-    return indice_richesse
-
-
-
+            indice_richesse -= 1
+    return str(round(indice_richesse / 9 * 100,1)) + '%'
 
 print(t1.get_tiles_objects_arround())
 ajouter_champ(t1)
