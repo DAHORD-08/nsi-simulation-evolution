@@ -90,15 +90,14 @@ class Tile:
 tile_map_objects = [] # Liste d'objets (tiles)
 
 t1 = Tile("Ville",(0,0))
-t2 = Tile("Foret",(0,1))
-t3 = Tile("Foret",(0,-1))
-t4 = Tile("Foret",(1,0))
+t2 = Tile("Foret",(-1,1))
+t3 = Tile("Foret",(0,1))
+t4 = Tile("Foret",(1,1))
 t5 = Tile("Foret",(-1,0))
-
-t6 = Tile("Champs",(1,1))
-t7 = Tile("Foret",(1,-1))
-t8 = Tile("Champs",(-1,-1))
-t9 = Tile("Champs",(-1,1))
+t6 = Tile("Champs",(1,0))
+t7 = Tile("Foret",(-1,-1))
+t8 = Tile("Foret",(0,-1))
+t9 = Tile("Champs",(1,-1))
 
 tile_map_objects.append(t1)
 tile_map_objects.append(t2)
