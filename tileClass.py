@@ -2,9 +2,13 @@
 
 class Tile:
 
-    def __init__(self,type,xy): # type(str) : (Ville,Foret,Champs...) / xy(tuple) : (x,y)
+    def __init__(self,type,xy,i_bio=0,i_richesse=0,i_prod=0,i_demo=0): # type(str) : (Ville,Foret,Champs...) / xy(tuple) : (x,y)
         self.type = type
         self.xy = xy
+        self.i_bio = i_bio
+        self.i_richesse = i_richesse
+        self.i_prod = i_prod
+        self.i_demo = i_demo
 
     def __repr__(self):
         return str(self.type) + ' / ' + str(self.xy)
