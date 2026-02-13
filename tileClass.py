@@ -55,25 +55,22 @@ class Tile:
             if tile.get_xy() == xy_tile:
                 return tile
 
-    def change_type(self,new_type): # change le type de la tuile
+    def change_type(self,new_type):
         self.type = new_type
 
-    def get_tiles_objects_arround(self): # Renvoie un tuple des objets tuiles autour
+    def get_tiles_objects_arround(self):
         return (self.get_one_tile('TL'),self.get_one_tile('TM'),self.get_one_tile('TR'),self.get_one_tile('ML'),self.get_one_tile('MR'),self.get_one_tile('BL'),self.get_one_tile('BM'),self.get_one_tile('BR'))
 
-    def get_tiles_objects_en_croix(self): # Renvoie un tuple des objets tuiles en croix
-        return (self.get_one_tile('TM'),self.get_one_tile('ML'),self.get_one_tile('MR'),self.get_one_tile('BM'))
-
-    def get_i_bio(self): # get indice bio
+    def get_i_bio(self):
         return self.i_bio
 
-    def get_i_richesse(self): # get indice richesse
+    def get_i_richesse(self):
         return self.i_richesse
 
-    def get_i_prod(self): # get indice production
+    def get_i_prod(self):
         return self.i_prod
 
-    def get_i_demo(self): # get indice demographique
+    def get_i_demo(self):
         return self.i_demo
 
     def update_i_bio(self,val): # modif indice bio
@@ -82,10 +79,10 @@ class Tile:
     def update_i_richesse(self,val): # modif indice richesse
         self.i_richesse = val
 
-    def update_i_prod(self,val): # modif indice production
+    def update_i_prod(self,val): # modif indice prod
         self.i_prod = val
 
-    def update_i_demo(self,val): # modif indice demographique
+    def update_i_demo(self,val): # modif indice demo
         self.i_demo = val
 
 # ===========================================================================================
@@ -93,14 +90,15 @@ class Tile:
 tile_map_objects = [] # Liste d'objets (tiles)
 
 t1 = Tile("Ville",(0,0))
-t2 = Tile("Foret",(-1,1))
-t3 = Tile("Foret",(0,1))
-t4 = Tile("Foret",(1,1))
+t2 = Tile("Foret",(0,1))
+t3 = Tile("Foret",(0,-1))
+t4 = Tile("Foret",(1,0))
 t5 = Tile("Foret",(-1,0))
-t6 = Tile("Champs",(1,0))
-t7 = Tile("Foret",(-1,-1))
-t8 = Tile("Foret",(0,-1))
-t9 = Tile("Champs",(1,-1))
+
+t6 = Tile("Champs",(1,1))
+t7 = Tile("Foret",(1,-1))
+t8 = Tile("Champs",(-1,-1))
+t9 = Tile("Champs",(-1,1))
 
 tile_map_objects.append(t1)
 tile_map_objects.append(t2)

@@ -33,7 +33,8 @@ Pour collaborer sur ce projet sans utiliser la ligne de commande :
 3. Cliquez sur **Commit to main**.
 4. Cliquez sur **Push origin** (en haut) pour envoyer vos modifications sur GitHub.
 
-## discord
+## Discord
+
 https://discord.gg/zhqbmj9F
 
 ## 👥 Crédits
