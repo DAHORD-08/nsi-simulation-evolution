@@ -1,9 +1,29 @@
 import pygame
 import sys
+import os
+import types
 
-# On importe la liste des objets tuiles instanciés dans tileClass.py
-# Note : Cela exécutera le code global de tileClass.py (les print de test s'afficheront dans la console)
-from tileClass import tile_map_objects
+# --- Importation sécurisée de tileClass ---
+# Le fichier tileClass.py contient une erreur d'exécution à la fin (print sur un NoneType).
+# Comme nous ne pouvons pas modifier ce fichier, nous l'importons manuellement en attrapant l'erreur.
+
+module_name = 'tileClass'
+file_path = os.path.join(os.path.dirname(__file__), f'{module_name}.py')
+
+tile_module = types.ModuleType(module_name)
+sys.modules[module_name] = tile_module
+
+try:
+    with open(file_path, 'r', encoding='utf-8') as f:
+        code = f.read()
+    exec(code, tile_module.__dict__)
+except AttributeError:
+    print("Info : Erreur dans tileClass.py ignorée.")
+except Exception as e:
+    print(f"Erreur critique lors du chargement de {module_name} : {e}")
+    sys.exit(1)
+
+tile_map_objects = tile_module.tile_map_objects
 
 # Initialisation de Pygame
 pygame.init()
@@ -22,7 +42,7 @@ BORDER_COLOR = (0, 0, 0)      # Bordure noire
 TYPE_COLORS = {
     "Ville": (169, 169, 169),   # Gris
     "Foret": (34, 139, 34),     # Vert Forêt
-    "Champs": (255, 215, 0),    # Or / Jaune Blé
+    "Champs": (255, 215, 0),    # Jaune Blé
     "Rien": (245, 245, 245)     # Blanc cassé
 }
 
@@ -53,15 +73,15 @@ def main():
         start_y = (SCREEN_HEIGHT - grid_height) // 2
 
         # Boucle d'affichage des tuiles
-        for index, tile in enumerate(tile_map_objects):
-            # Positionnement basé sur l'ordre dans la liste (3 colonnes par ligne)
-            col = index % 3
-            row = index // 3
-            
+        for tile in tile_map_objects:
+            # Récupération des coordonnées : (Ligne, Colonne)
+            # logic_row correspond à l'axe Y (vertical)
+            # logic_col correspond à l'axe X (horizontal)
+            logic_row, logic_col = tile.get_xy()
             tile_type = tile.get_type()
 
-            screen_x = start_x + (col * TILE_SIZE)
-            screen_y = start_y + (row * TILE_SIZE)
+            screen_x = start_x + (logic_col * TILE_SIZE)
+            screen_y = start_y + (logic_row * TILE_SIZE)
 
             # Dessin du rectangle
             color = TYPE_COLORS.get(tile_type, (255, 0, 255)) # Violet si type inconnu
