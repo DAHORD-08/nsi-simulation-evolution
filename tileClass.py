@@ -19,7 +19,7 @@ class Tile:
     def get_xy(self): # renvoie coordonnées de la tuile (tuple)
         return self.xy
 
-    def get_tiles_arround(self): # renvoie les coordonnées de toutes les tuiles autour, tuple de tuples :
+    def get_tiles_pos_arround(self): # renvoie les coordonnées de toutes les tuiles autour dans un tuple de tuples :
 
         ''' Indices Tuples autours :
 
@@ -32,33 +32,58 @@ class Tile:
     def get_type(self): # renvoie le type de la tuile
         return self.type
 
-    def change_type(self,new_type): # change le type de la tuile
-        self.type = new_type
-
     def get_one_tile(self,where): # permet de recup une tuile (l'objet) en fonction de sa pos en str 'XX' : (T = Top / M = Mid / L = Left / R = Right)
 
         if where == 'TL':
-            xy_tile = self.get_tiles_arround()[0]
+            xy_tile = self.get_tiles_pos_arround()[0]
         if where == 'TM':
-            xy_tile = self.get_tiles_arround()[1]
+            xy_tile = self.get_tiles_pos_arround()[1]
         if where == 'TR':
-            xy_tile = self.get_tiles_arround()[2]
+            xy_tile = self.get_tiles_pos_arround()[2]
         if where == 'ML':
-            xy_tile = self.get_tiles_arround()[3]
+            xy_tile = self.get_tiles_pos_arround()[3]
         if where == 'MR':
-            xy_tile = self.get_tiles_arround()[4]
+            xy_tile = self.get_tiles_pos_arround()[4]
         if where == 'BL':
-            xy_tile = self.get_tiles_arround()[5]
+            xy_tile = self.get_tiles_pos_arround()[5]
         if where == 'BM':
-            xy_tile = self.get_tiles_arround()[6]
+            xy_tile = self.get_tiles_pos_arround()[6]
         if where == 'BR':
-            xy_tile = self.get_tiles_arround()[7]
+            xy_tile = self.get_tiles_pos_arround()[7]
 
         for tile in tile_map_objects:
             if tile.get_xy() == xy_tile:
                 return tile
 
+    def change_type(self,new_type):
+        self.type = new_type
 
+    def get_tiles_objects_arround(self):
+        return (self.get_one_tile('TL'),self.get_one_tile('TM'),self.get_one_tile('TR'),self.get_one_tile('ML'),self.get_one_tile('MR'),self.get_one_tile('BL'),self.get_one_tile('BM'),self.get_one_tile('BR'))
+
+    def get_i_bio(self):
+        return self.i_bio
+
+    def get_i_richesse(self):
+        return self.i_richesse
+
+    def get_i_prod(self):
+        return self.i_prod
+
+    def get_i_demo(self):
+        return self.i_demo
+
+    def update_i_bio(self,val): # modif indice bio
+        self.i_bio = val
+
+    def update_i_richesse(self,val): # modif indice richesse
+        self.i_richesse = val
+
+    def update_i_prod(self,val): # modif indice prod
+        self.i_prod = val
+
+    def update_i_demo(self,val): # modif indice demo
+        self.i_demo = val
 
 # ===========================================================================================
 
@@ -66,12 +91,12 @@ tile_map_objects = [] # Liste d'objets (tiles)
 
 t1 = Tile("Ville",(0,0))
 t2 = Tile("Foret",(-1,1))
-t3 = Tile("Rien",(0,1))
-t4 = Tile("Rien",(1,1))
-t5 = Tile("Rien",(-1,0))
-t6 = Tile("Rien",(1,0))
-t7 = Tile("Rien",(-1,-1))
-t8 = Tile("Rien",(0,-1))
+t3 = Tile("Foret",(0,1))
+t4 = Tile("Foret",(1,1))
+t5 = Tile("Foret",(-1,0))
+t6 = Tile("Champs",(1,0))
+t7 = Tile("Foret",(-1,-1))
+t8 = Tile("Foret",(0,-1))
 t9 = Tile("Champs",(1,-1))
 
 tile_map_objects.append(t1)
