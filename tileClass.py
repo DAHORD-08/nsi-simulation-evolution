@@ -55,22 +55,25 @@ class Tile:
             if tile.get_xy() == xy_tile:
                 return tile
 
-    def change_type(self,new_type):
+    def change_type(self,new_type): # change le type de la tuile
         self.type = new_type
 
-    def get_tiles_objects_arround(self):
+    def get_tiles_objects_arround(self): # Renvoie un tuple des objets tuiles autour
         return (self.get_one_tile('TL'),self.get_one_tile('TM'),self.get_one_tile('TR'),self.get_one_tile('ML'),self.get_one_tile('MR'),self.get_one_tile('BL'),self.get_one_tile('BM'),self.get_one_tile('BR'))
 
-    def get_i_bio(self):
+    def get_tiles_objects_en_croix(self): # Renvoie un tuple des objets tuiles en croix
+        return (self.get_one_tile('TM'),self.get_one_tile('ML'),self.get_one_tile('MR'),self.get_one_tile('BM'))
+
+    def get_i_bio(self): # get indice bio
         return self.i_bio
 
-    def get_i_richesse(self):
+    def get_i_richesse(self): # get indice richesse
         return self.i_richesse
 
-    def get_i_prod(self):
+    def get_i_prod(self): # get indice production
         return self.i_prod
 
-    def get_i_demo(self):
+    def get_i_demo(self): # get indice demographique
         return self.i_demo
 
     def update_i_bio(self,val): # modif indice bio
@@ -79,10 +82,10 @@ class Tile:
     def update_i_richesse(self,val): # modif indice richesse
         self.i_richesse = val
 
-    def update_i_prod(self,val): # modif indice prod
+    def update_i_prod(self,val): # modif indice production
         self.i_prod = val
 
-    def update_i_demo(self,val): # modif indice demo
+    def update_i_demo(self,val): # modif indice demographique
         self.i_demo = val
 
 # ===========================================================================================

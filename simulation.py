@@ -5,9 +5,9 @@ from time import*
 from random import*
 
 
-def ajouter_champ(tile):
+def ajouter_champ(tile): # Ajoute un champs autour d'une case uniquement sur un case de foret
 
-    tiles_en_croix = (tile.get_one_tile("TM"),tile.get_one_tile("ML"),tile.get_one_tile("MR"),tile.get_one_tile("BM"))
+    tiles_en_croix = tile.get_tiles_objects_en_croix()
     random = randint(0,3)
     random_tile = tiles_en_croix[random]
     while random_tile.get_type() != 'Foret':
@@ -15,9 +15,9 @@ def ajouter_champ(tile):
         random_tile = tiles_en_croix[random]
     random_tile.change_type('Champs')
 
-def ajouter_ville(tile):
+def ajouter_ville(tile): # Ajoute une ville autour d'une case uniquement sur un case de foret
 
-    tiles_en_croix = (tile.get_one_tile("TM"),tile.get_one_tile("ML"),tile.get_one_tile("MR"),tile.get_one_tile("BM"))
+    tiles_en_croix = tile.get_tiles_objects_en_croix()
     random = randint(0,3)
     random_tile = tiles_en_croix[random]
     while random_tile.get_type() != 'Foret':
