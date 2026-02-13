@@ -84,6 +84,9 @@ tile_map_objects.append(t9)
 print(t1.get_one_tile("TL").get_type())
 print(t1.get_one_tile("BR").get_type())
 
+# Deplacement de la tuile centrale à celle du mid bas puis vers celle du top droit de celle ci puis type de celle à la droite de cette nouvelle
+print(t1.get_one_tile("BM").get_one_tile("TR").get_one_tile("ML").get_type())
+
 
 
 
