@@ -25,10 +25,29 @@ def ajouter_ville(tile): # Ajoute une ville autour d'une case uniquement sur un 
         random_tile = tiles_en_croix[random]
     random_tile.change_type('Ville')
 
+def analyse_richesse_du_sol(tile):
+
+    tile_autour = tile.get_tiles_objects_arround()
+    if tile.get_type() == 'Ville':
+        indice_richesse = 89
+    if tile.get_type() == 'Champs':
+        indice_richesse = 94.5
+    if tile.get_type() == 'Foret':
+        indice_richesse = 100
+
+    for tile in tile_autour:
+        if tile.get_type() == 'Champs':
+            indice_richesse -= 5.5
+        if tile.get_type() == 'Ville':
+            indice_richesse -= 11
+    return indice_richesse
+
+
+
 
 print(t1.get_tiles_objects_arround())
 ajouter_champ(t1)
 print(t1.get_tiles_objects_arround())
 ajouter_ville(t1)
 print(t1.get_tiles_objects_arround())
-
+print(analyse_richesse_du_sol(t1))
