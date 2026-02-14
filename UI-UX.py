@@ -127,7 +127,7 @@ def faire_evoluer():
                 ajouter_ville(tuile)
                 nb_villes += 1
 
-        elif tuile.get_type() == 'Ville' and population <= 500:
+        elif tuile.get_type() == 'Ville' and population < 500:
             champs_autour = False
             for t in tuiles_autour:
                 if t.get_type() == 'Champs':
@@ -138,8 +138,9 @@ def faire_evoluer():
             else:
                 ajouter_champ(tuile)
                 nb_champs += 1
+                tuile.update_i_demo(100)
 
-        elif tuile.get_type() == 'Ville' and population > 500 and population <= 1000:
+        elif tuile.get_type() == 'Ville' and population >= 500 and population <= 1000:
             champs_autour = 0
             for t in tuiles_autour:
                 if t.get_type() == 'Champs':
@@ -150,6 +151,7 @@ def faire_evoluer():
             else:
                 ajouter_champ(tuile)
                 nb_champs += 1
+                tuile.update_i_demo(100)
 
     # Créer le message de résultat
     if nb_villes > 0 or nb_champs > 0:
