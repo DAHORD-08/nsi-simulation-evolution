@@ -77,15 +77,27 @@ class Tile:
         return self.i_demo
 
     def update_i_bio(self,val): # modif indice bio
-        self.i_bio = val
+        self.i_bio += val
 
     def update_i_richesse(self,val): # modif indice richesse
-        self.i_richesse = val
+        self.i_richesse += val
 
     def update_i_prod(self,val): # modif indice prod
-        self.i_prod = val
+        self.i_prod += val
 
     def update_i_demo(self,val): # modif indice demo
+        self.i_demo += val
+
+    def set_i_bio(self,val): # modif indice bio
+        self.i_bio = val
+
+    def set_i_richesse(self,val): # modif indice richesse
+        self.i_richesse = val
+
+    def set_i_prod(self,val): # modif indice prod
+        self.i_prod = val
+
+    def set_i_demo(self,val): # modif indice demo
         self.i_demo = val
 
 # ===========================================================================================

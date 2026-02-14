@@ -2,30 +2,53 @@ import pygame
 import sys
 from tileClass import *
 from simulation import *
+from random import*
+
+def etendre_grille(grille, extension): # kiff moi ça Killian <3
+    existantes = {t.get_xy() for t in grille}
+
+    for y in range(-1-extension, 2+extension):
+        for x in range(-1-extension, 2+extension):
+            if (x, y) not in existantes:
+                type_tile = ('Foret','Foret','Foret','Lac')[randint(0,3)]
+                grille.append(Tile(type_tile, (x, y)))
+
+def fermer_map(grille, extension):
+    existantes = {t.get_xy() for t in grille}
+
+    for y in range(-1-extension, 2+extension):
+        for x in range(-1-extension, 2+extension):
+            if (x, y) not in existantes:
+                type_tile = 'Lac'
+                grille.append(Tile(type_tile, (x, y)))
+
+etendre_grille(tile_map_objects,1)
+fermer_map(tile_map_objects,0)
 
 # Initialisation de Pygame
 pygame.init()
 
 # --- CONSTANTES ---
 # Dimensions de la fenêtre
-LARGEUR_FENETRE = 800
-HAUTEUR_FENETRE = 600
+LARGEUR_FENETRE = 1000
+HAUTEUR_FENETRE = 1000
 TAILLE_TUILE = 120
 
 # Couleurs (format RGB)
-COULEUR_FOND = (30, 30, 30)         # Gris 
+COULEUR_FOND = (30, 30, 30)         # Gris
 COULEUR_TEXTE = (0, 0, 0)           # Noir
 COULEUR_BORDURE = (0, 0, 0)         # Noir
 COULEUR_SURVOL = (255, 255, 255)    # Blanc
-COULEUR_BOUTON = (70, 130, 180)     # Bleu 
+COULEUR_BOUTON = (70, 130, 180)     # Bleu
 COULEUR_TEXTE_UI = (255, 255, 255)  # Blanc
 
 # Couleurs pour chaque type de tuile
 COULEURS_TUILES = {
     "Ville": (169, 169, 169),    # Gris
-    "Foret": (34, 139, 34),      # Vert 
-    "Champs": (255, 215, 0),     # Jaune 
-    "Rien": (245, 245, 245)      # Blanc 
+    "Foret": (34, 139, 34),      # Vert
+    "Champs": (255, 215, 0),     # Jaune
+    "Rien": (245, 245, 245),     # Blanc
+    'Lac': (54, 176, 201)
 }
 
 
@@ -92,15 +115,41 @@ def faire_evoluer():
         # Calculer la richesse
         richesse_texte = analyse_richesse_du_sol(tuile)
         richesse = float(richesse_texte.replace('%', ''))
+        population = tuile.get_i_demo()
 
         # Appliquer les règles d'évolution           # --> Règles à adapter !!!
-        if tuile.get_type() == 'Ville' and richesse >= 70: 
-            ajouter_ville(tuile)
-            nb_villes += 1
+        if tuile.get_type() == 'Ville' and population == 1000:
+            ville_autour = False
+            for t in tuiles_autour:
+                if t.get_type() == 'Ville':
+                    ville_autour = True
+            if ville_autour == False:
+                ajouter_ville(tuile)
+                nb_villes += 1
 
-        elif tuile.get_type() == 'Champs' and richesse >= 80:
-            ajouter_champ(tuile)
-            nb_champs += 1
+        elif tuile.get_type() == 'Ville' and population <= 500:
+            champs_autour = False
+            for t in tuiles_autour:
+                if t.get_type() == 'Champs':
+                    champs_autour = True
+            if champs_autour == True:
+                tuile.update_i_demo(100)
+
+            else:
+                ajouter_champ(tuile)
+                nb_champs += 1
+
+        elif tuile.get_type() == 'Ville' and population > 500 and population <= 1000:
+            champs_autour = 0
+            for t in tuiles_autour:
+                if t.get_type() == 'Champs':
+                    champs_autour += 1
+            if champs_autour >= 2:
+                tuile.update_i_demo(100)
+
+            else:
+                ajouter_champ(tuile)
+                nb_champs += 1
 
     # Créer le message de résultat
     if nb_villes > 0 or nb_champs > 0:
@@ -140,7 +189,7 @@ def afficher_tuile(ecran, tuile, centre_x, centre_y, est_survolee, police):
 
 
 def afficher_interface(ecran, message, zone_bouton, police, texte_bouton):
-   
+
     # Message d'infos
     texte_message = police.render(message, True, COULEUR_TEXTE_UI)
     ecran.blit(texte_message, (20, 20))
@@ -195,8 +244,9 @@ def main():
         # Si on survole une tuile, on affiche ses infos
         if tuile_survolee:
             richesse = calculer_richesse(tuile_survolee)
+            i_demo = tuile_survolee.get_i_demo()
             type_tuile = tuile_survolee.get_type()
-            message = f"Type: {type_tuile} | Richesse du sol: {richesse}"
+            message = f"Type: {type_tuile} | Richesse du sol: {richesse} | Population: {i_demo}"
 
         # --- AFFICHAGE ---
         # fond d'écran

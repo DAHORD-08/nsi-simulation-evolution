@@ -42,9 +42,3 @@ def analyse_richesse_du_sol(tile):
             indice_richesse -= 1
     return str(round(indice_richesse / 9 * 100,1)) + '%'
 
-print(t1.get_tiles_objects_arround())
-ajouter_champ(t1)
-print(t1.get_tiles_objects_arround())
-ajouter_ville(t1)
-print(t1.get_tiles_objects_arround())
-print(analyse_richesse_du_sol(t1))
