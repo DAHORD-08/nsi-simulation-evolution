@@ -1,79 +1,219 @@
 import pygame
 import sys
-from tileClass import tile_map_objects
+from tileClass import *
+from simulation import *
 
 # Initialisation de Pygame
 pygame.init()
 
-# --- Constantes ---
-SCREEN_WIDTH = 800
-SCREEN_HEIGHT = 600
-TILE_SIZE = 120  # Taille d'une tuile en pixels
+# --- CONSTANTES ---
+# Dimensions de la fenêtre
+LARGEUR_FENETRE = 800
+HAUTEUR_FENETRE = 600
+TAILLE_TUILE = 120
 
-# Couleurs (R, G, B)
-BG_COLOR = (30, 30, 30)       # Fond gris foncé
-TEXT_COLOR = (0, 0, 0)        # Texte noir
-BORDER_COLOR = (0, 0, 0)      # Bordure noire
+# Couleurs (format RGB)
+COULEUR_FOND = (30, 30, 30)         # Gris 
+COULEUR_TEXTE = (0, 0, 0)           # Noir
+COULEUR_BORDURE = (0, 0, 0)         # Noir
+COULEUR_SURVOL = (255, 255, 255)    # Blanc
+COULEUR_BOUTON = (70, 130, 180)     # Bleu 
+COULEUR_TEXTE_UI = (255, 255, 255)  # Blanc
 
-# Couleurs spécifiques selon le type de tuile
-TYPE_COLORS = {
-    "Ville": (169, 169, 169),   # Gris
-    "Foret": (34, 139, 34),     # Vert Forêt
-    "Champs": (255, 215, 0),    # Jaune Blé
-    "Rien": (245, 245, 245)     # Blanc cassé
+# Couleurs pour chaque type de tuile
+COULEURS_TUILES = {
+    "Ville": (169, 169, 169),    # Gris
+    "Foret": (34, 139, 34),      # Vert 
+    "Champs": (255, 215, 0),     # Jaune 
+    "Rien": (245, 245, 245)      # Blanc 
 }
 
+
+# --- FONCTIONS ---
+
+def calculer_position(tuile, centre_x, centre_y):
+
+    x, y = tuile.get_xy()
+    pos_x = centre_x + (x * TAILLE_TUILE) - (TAILLE_TUILE // 2)
+    pos_y = centre_y - (y * TAILLE_TUILE) - (TAILLE_TUILE // 2)
+    return pos_x, pos_y
+
+
+def trouver_tuile_sous_souris(position_souris, centre_x, centre_y):
+
+    for tuile in tile_map_objects:
+        pos_x, pos_y = calculer_position(tuile, centre_x, centre_y)
+        zone = pygame.Rect(pos_x, pos_y, TAILLE_TUILE, TAILLE_TUILE)
+
+        if zone.collidepoint(position_souris):
+            return tuile
+
+    return None
+
+
+def calculer_richesse(tuile):
+
+    voisins = tuile.get_tiles_objects_arround()
+
+    # Si des voisins manquent (tuile au bord)
+    if None in voisins:
+        return "N/A"
+
+    # Sinon utiliser la fonction de simulation.py
+    return analyse_richesse_du_sol(tuile)
+
+
+def faire_evoluer():
+
+    nb_villes = 0
+    nb_champs = 0
+
+    # Pour chaque tuile de la carte
+    for tuile in tile_map_objects:
+        # On ignore les tuiles au bord
+        if None in tuile.get_tiles_objects_arround():
+            continue # passe à la tuile suivante si une tuile autour est manquante (bord de la grille)
+
+        # On vérifie qu'il y a des Forêts autour
+        tuiles_autour = tuile.get_tiles_objects_en_croix()
+        if None in tuiles_autour:
+            continue # passe à la tuile suivante si une tuile en croix est manquante (bord de la grille)
+
+        # Y a-t-il au moins une Forêt ?
+        a_des_forets = False
+        for t in tuiles_autour:
+            if t is not None and t.get_type() == 'Foret':
+                a_des_forets = True
+                break # sort de la boucle dès qu'on trouve une Forêt
+
+        if not a_des_forets:
+            continue # passe à la tuile suivante si aucune Forêt n'est trouvée
+
+        # Calculer la richesse
+        richesse_texte = analyse_richesse_du_sol(tuile)
+        richesse = float(richesse_texte.replace('%', ''))
+
+        # Appliquer les règles d'évolution           # --> Règles à adapter !!!
+        if tuile.get_type() == 'Ville' and richesse >= 70: 
+            ajouter_ville(tuile)
+            nb_villes += 1
+
+        elif tuile.get_type() == 'Champs' and richesse >= 80:
+            ajouter_champ(tuile)
+            nb_champs += 1
+
+    # Créer le message de résultat
+    if nb_villes > 0 or nb_champs > 0:
+        ajouts = []
+        if nb_villes > 0:
+            ajouts.append(f"{nb_villes} Ville(s)")
+        if nb_champs > 0:
+            ajouts.append(f"{nb_champs} Champs")
+        return f"Tour terminé : {' + '.join(ajouts)} ajouté(s)"
+    else:
+        return "Tour terminé : aucune expansion possible"
+
+
+def afficher_tuile(ecran, tuile, centre_x, centre_y, est_survolee, police):
+
+    # Calculer où dessiner
+    pos_x, pos_y = calculer_position(tuile, centre_x, centre_y)
+    type_tuile = tuile.get_type()
+
+    # Créer le rectangle
+    couleur = COULEURS_TUILES.get(type_tuile, (255, 0, 255))
+    zone = pygame.Rect(pos_x, pos_y, TAILLE_TUILE, TAILLE_TUILE)
+
+    # Dessiner le rectangle
+    pygame.draw.rect(ecran, couleur, zone)
+
+    # Dessiner la bordure
+    if est_survolee:
+        pygame.draw.rect(ecran, COULEUR_SURVOL, zone, 5)
+    else:
+        pygame.draw.rect(ecran, COULEUR_BORDURE, zone, 3)
+
+    # Écrire le type au centre d'une tuile
+    texte = police.render(type_tuile, True, COULEUR_TEXTE)
+    zone_texte = texte.get_rect(center=zone.center)
+    ecran.blit(texte, zone_texte)
+
+
+def afficher_interface(ecran, message, zone_bouton, police, texte_bouton):
+   
+    # Message d'infos
+    texte_message = police.render(message, True, COULEUR_TEXTE_UI)
+    ecran.blit(texte_message, (20, 20))
+
+    # Bouton "Tour Suivant"
+    pygame.draw.rect(ecran, COULEUR_BOUTON, zone_bouton)
+    ecran.blit(texte_bouton, (zone_bouton.x + 10, zone_bouton.y + 5))
+
+
+# --- PROGRAMME PRINCIPAL ---
+
 def main():
-    # Création de la fenêtre
-    screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
+
+    # Créer la fenêtre
+    ecran = pygame.display.set_mode((LARGEUR_FENETRE, HAUTEUR_FENETRE))
     pygame.display.set_caption("Simulation Evolution - Grille 3x3")
-    
-    # Police d'écriture
-    font = pygame.font.SysFont('Arial', 20, bold=True)
-    
-    clock = pygame.time.Clock()
-    running = True
 
-    while running:
-        # Gestion des événements (fermeture de la fenêtre)
-        for event in pygame.event.get():
-            if event.type == pygame.QUIT:
-                running = False
+    # Créer les polices
+    police_tuile = pygame.font.SysFont('Arial', 20, bold=True)
+    police_interface = pygame.font.SysFont('Arial', 24)
 
-        # Remplissage du fond
-        screen.fill(BG_COLOR)
+    # Créer le bouton "Tour Suivant"
+    zone_bouton = pygame.Rect(LARGEUR_FENETRE - 180, 10, 160, 40)
+    texte_bouton = police_interface.render("Tour Suivant", True, COULEUR_TEXTE_UI)
 
-        # Centre de l'écran
-        center_x = SCREEN_WIDTH // 2
-        center_y = SCREEN_HEIGHT // 2
+    programme_actif = True
+    message = "Survolez une tuile pour voir sa richesse du sol"
 
-        # Boucle d'affichage des tuiles
-        for tile in tile_map_objects:
-            # Récupération des coordonnées (x, y)
-            # x = -1 (gauche), 0 (centre), 1 (droite)
-            # y = -1 (bas), 0 (centre), 1 (haut)
-            val_x, val_y = tile.get_xy()
-            tile_type = tile.get_type()
+    # Calculer le centre de l'écran
+    centre_x = LARGEUR_FENETRE // 2
+    centre_y = HAUTEUR_FENETRE // 2
 
-            # Axe 1 = Droite (+), Axe 2 = Haut (+), donc Gauche (-) et Bas (-)
-            screen_x = center_x + (val_x * TILE_SIZE) - (TILE_SIZE // 2)
-            screen_y = center_y - (val_y * TILE_SIZE) - (TILE_SIZE // 2)
+    # --- BOUCLE PRINCIPALE ---
+    while programme_actif:
+        # Où est la souris ?
+        position_souris = pygame.mouse.get_pos()
+        tuile_survolee = trouver_tuile_sous_souris(position_souris, centre_x, centre_y)
 
-            # Dessin du rectangle
-            color = TYPE_COLORS.get(tile_type, (255, 0, 255)) # Violet si type inconnu
-            rect = pygame.Rect(screen_x, screen_y, TILE_SIZE, TILE_SIZE)
-            
-            pygame.draw.rect(screen, color, rect)
-            pygame.draw.rect(screen, BORDER_COLOR, rect, 3)
+        # Gérer les événements
+        for evenement in pygame.event.get():
+            # Fermer la fenêtre
+            if evenement.type == pygame.QUIT:
+                programme_actif = False
 
-            # Affichage du type de tuile au centre
-            text_surf = font.render(tile_type, True, TEXT_COLOR)
-            text_rect = text_surf.get_rect(center=rect.center)
-            screen.blit(text_surf, text_rect)
+            # Clic de souris
+            if evenement.type == pygame.MOUSEBUTTONDOWN:
+                if evenement.button == 1:  # Clic gauche
+                    # A-t-on cliqué sur le bouton ?
+                    if zone_bouton.collidepoint(position_souris):
+                        message = faire_evoluer()
 
+        # Si on survole une tuile, on affiche ses infos
+        if tuile_survolee:
+            richesse = calculer_richesse(tuile_survolee)
+            type_tuile = tuile_survolee.get_type()
+            message = f"Type: {type_tuile} | Richesse du sol: {richesse}"
+
+        # --- AFFICHAGE ---
+        # fond d'écran
+        ecran.fill(COULEUR_FOND)
+
+        # Dessiner l'interface (message + bouton)
+        afficher_interface(ecran, message, zone_bouton, police_interface, texte_bouton)
+
+        # Dessiner toutes les tuiles
+        for tuile in tile_map_objects:
+            est_survolee = (tuile == tuile_survolee)
+            afficher_tuile(ecran, tuile, centre_x, centre_y, est_survolee, police_tuile)
+
+        # Rafraîchir l'écran
         pygame.display.flip()
-        clock.tick(60)
 
+    # Quitter Pygame
     pygame.quit()
     sys.exit()
 

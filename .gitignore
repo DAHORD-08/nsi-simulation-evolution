@@ -1,0 +1,5 @@
+# ignore certains fichuers et dossiers dans le suivi de git
+# (ex: fichiers temporaires)
+
+# Ignorer les fichiers du dossier pycache (fichiers compilés de Python)
+__pycache__/
