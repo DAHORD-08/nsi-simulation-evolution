@@ -31,4 +31,8 @@ t1.set_i_demo(500)
 t3.set_i_demo(500)
 t4.set_i_demo(500)
 
+t10 = Tile('Ville',(0,2))
+t10.set_i_demo(500)
+tile_map_objects.append(t10)
+
 print(f"La population totale de la ville est de {population_Ville_Total(t1)} habitants")
