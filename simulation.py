@@ -26,7 +26,7 @@ def ajouter_ville(tile): # Ajoute une ville autour d'une case uniquement sur un 
     random_tile.change_type('Ville')
 
 def analyse_richesse_du_sol(tile):
-
+    indice_richesse = 0
     tile_autour = tile.get_tiles_objects_arround()
     if tile.get_type() == 'Ville':
         indice_richesse = 8

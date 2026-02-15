@@ -22,7 +22,7 @@ def fermer_map(grille, extension):
                 type_tile = 'Lac'
                 grille.append(Tile(type_tile, (x, y)))
 
-etendre_grille(tile_map_objects,1) # 0 = Zone de 3x3 / 1 = 5x5 etc...
+etendre_grille(tile_map_objects,2) # 0 = Zone de 3x3 / 1 = 5x5 etc...
 fermer_map(tile_map_objects,0)
 
 # Initialisation de Pygame
