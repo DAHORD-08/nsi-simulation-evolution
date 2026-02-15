@@ -25,8 +25,6 @@ def fermer_map(grille, extension):
 etendre_grille(tile_map_objects,3) # 0 = Zone de 3x3 / 1 = 5x5 etc...
 fermer_map(tile_map_objects,4) # +1 par rapport a entendre_grille pour fermer la map avec de l'eau
 
-
-
 # Initialisation de Pygame
 pygame.init()
 
