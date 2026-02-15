@@ -37,6 +37,10 @@ Pour collaborer sur ce projet sans utiliser la ligne de commande :
 
 https://discord.gg/zhqbmj9F
 
+## Trello
+
+https://trello.com/b/jZ6AbsDO
+
 ## 👥 Crédits
 
 ```python
