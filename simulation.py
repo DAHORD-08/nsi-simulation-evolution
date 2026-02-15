@@ -32,7 +32,7 @@ def analyse_richesse_du_sol(tile):
         indice_richesse = 8
     if tile.get_type() == 'Champs':
         indice_richesse = 8.5
-    if tile.get_type() == 'Foret':
+    if tile.get_type() == 'Foret' or tile.get_type() == 'Lac':
         indice_richesse = 9
 
     for tile in tile_autour:
