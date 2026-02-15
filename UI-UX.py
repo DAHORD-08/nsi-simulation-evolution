@@ -10,7 +10,7 @@ def etendre_grille(grille, extension): # permet d'automatiquement agrandir la zo
     for y in range(-1-extension, 2+extension):
         for x in range(-1-extension, 2+extension):
             if (x, y) not in existantes:
-                type_tile = ('Foret','Foret','Foret','Lac')[randint(0,3)]
+                type_tile = ('Foret','Foret','Foret','Foret','Foret','Foret','Foret','Foret','Foret','Lac')[randint(0,9)]
                 grille.append(Tile(type_tile, (x, y)))
 
 def fermer_map(grille, extension):
@@ -22,8 +22,10 @@ def fermer_map(grille, extension):
                 type_tile = 'Lac'
                 grille.append(Tile(type_tile, (x, y)))
 
-etendre_grille(tile_map_objects,2) # 0 = Zone de 3x3 / 1 = 5x5 etc...
-fermer_map(tile_map_objects,0)
+etendre_grille(tile_map_objects,1) # 0 = Zone de 3x3 / 1 = 5x5 etc...
+fermer_map(tile_map_objects,2) # +1 par rapport a entendre_grille pour fermer la map avec de l'eau
+
+
 
 # Initialisation de Pygame
 pygame.init()
