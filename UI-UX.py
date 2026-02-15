@@ -2,7 +2,7 @@ import pygame
 import sys
 from tileClass import *
 from simulation import *
-from random import*
+from random import *
 
 def etendre_grille(grille, extension): # permet d'automatiquement agrandir la zone de tiles
     existantes = {t.get_xy() for t in grille}
@@ -129,8 +129,9 @@ def faire_evoluer():
                     if t.get_i_demo() == 1000:
                         ville_autour_deja_pleine = True
             if ville_autour == False or ville_autour_deja_pleine == True:
-                ajouter_ville(tuile)
-                nb_villes += 1
+                if nb_villes == 0:
+                    ajouter_ville(tuile)
+                    nb_villes += 1
 
 
         elif tuile.get_type() == 'Ville' and population < 500:
