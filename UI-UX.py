@@ -117,15 +117,20 @@ def faire_evoluer():
         richesse = float(richesse_texte.replace('%', ''))
         population = tuile.get_i_demo()
 
-        # Appliquer les règles d'évolution           # --> Règles à adapter !!!
+        # Appliquer les règles d'évolution
+
         if tuile.get_type() == 'Ville' and population == 1000:
             ville_autour = False
+            ville_autour_deja_pleine = False
             for t in tuiles_autour:
                 if t.get_type() == 'Ville':
                     ville_autour = True
-            if ville_autour == False:
+                    if t.get_i_demo() == 1000:
+                        ville_autour_deja_pleine = True
+            if ville_autour == False or ville_autour_deja_pleine == True:
                 ajouter_ville(tuile)
                 nb_villes += 1
+
 
         elif tuile.get_type() == 'Ville' and population < 500:
             champs_autour = False
