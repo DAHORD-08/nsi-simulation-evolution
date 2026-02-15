@@ -10,7 +10,7 @@ def etendre_grille(grille, extension): # permet d'automatiquement agrandir la zo
     for y in range(-1-extension, 2+extension):
         for x in range(-1-extension, 2+extension):
             if (x, y) not in existantes:
-                type_tile = ('Foret','Foret','Foret','Lac')[randint(0,3)]
+                type_tile = ('Foret','Foret','Foret','Foret','Foret','Foret','Foret','Foret','Foret','Lac')[randint(0,8)]
                 grille.append(Tile(type_tile, (x, y)))
 
 def fermer_map(grille, extension):
@@ -23,7 +23,9 @@ def fermer_map(grille, extension):
                 grille.append(Tile(type_tile, (x, y)))
 
 etendre_grille(tile_map_objects,2) # 0 = Zone de 3x3 / 1 = 5x5 etc...
-fermer_map(tile_map_objects,0)
+fermer_map(tile_map_objects,0) # +1 par rapport a entendre_grille pour fermer la map avec de l'eau
+
+
 
 # Initialisation de Pygame
 pygame.init()
@@ -117,15 +119,20 @@ def faire_evoluer():
         richesse = float(richesse_texte.replace('%', ''))
         population = tuile.get_i_demo()
 
-        # Appliquer les règles d'évolution           # --> Règles à adapter !!!
+        # Appliquer les règles d'évolution
+
         if tuile.get_type() == 'Ville' and population == 1000:
             ville_autour = False
+            ville_autour_deja_pleine = False
             for t in tuiles_autour:
                 if t.get_type() == 'Ville':
                     ville_autour = True
-            if ville_autour == False:
+                    if t.get_i_demo() == 1000:
+                        ville_autour_deja_pleine = True
+            if ville_autour == False or ville_autour_deja_pleine == True:
                 ajouter_ville(tuile)
                 nb_villes += 1
+
 
         elif tuile.get_type() == 'Ville' and population < 500:
             champs_autour = False
