@@ -10,7 +10,7 @@ def etendre_grille(grille, extension): # permet d'automatiquement agrandir la zo
     for y in range(-1-extension, 2+extension):
         for x in range(-1-extension, 2+extension):
             if (x, y) not in existantes:
-                type_tile = ('Foret','Foret','Foret','Foret','Foret','Foret','Foret','Foret','Foret','Lac')[randint(0,8)]
+                type_tile = ('Foret','Foret','Foret','Foret','Foret','Foret','Foret','Foret','Foret','Lac')[randint(0,9)]
                 grille.append(Tile(type_tile, (x, y)))
 
 def fermer_map(grille, extension):
@@ -22,8 +22,8 @@ def fermer_map(grille, extension):
                 type_tile = 'Lac'
                 grille.append(Tile(type_tile, (x, y)))
 
-etendre_grille(tile_map_objects,2) # 0 = Zone de 3x3 / 1 = 5x5 etc...
-fermer_map(tile_map_objects,0) # +1 par rapport a entendre_grille pour fermer la map avec de l'eau
+etendre_grille(tile_map_objects,3) # 0 = Zone de 3x3 / 1 = 5x5 etc...
+fermer_map(tile_map_objects,4) # +1 par rapport a entendre_grille pour fermer la map avec de l'eau
 
 
 
@@ -32,9 +32,9 @@ pygame.init()
 
 # --- CONSTANTES ---
 # Dimensions de la fenêtre
-LARGEUR_FENETRE = 1000
+LARGEUR_FENETRE = 1200
 HAUTEUR_FENETRE = 1000
-TAILLE_TUILE = 120
+TAILLE_TUILE = 60
 
 # Couleurs (format RGB)
 COULEUR_FOND = (30, 30, 30)         # Gris
@@ -50,7 +50,7 @@ COULEURS_TUILES = {
     "Foret": (34, 139, 34),      # Vert
     "Champs": (255, 215, 0),     # Jaune
     "Rien": (245, 245, 245),     # Blanc
-    'Lac': (54, 176, 201)
+    'Lac': (54, 176, 201)        # Bleu
 }
 
 
@@ -87,6 +87,7 @@ def calculer_richesse(tuile):
     # Sinon utiliser la fonction de simulation.py
     return analyse_richesse_du_sol(tuile)
 
+# Regles d'evolution ICI ==================================================================================
 
 def faire_evoluer():
 
@@ -159,6 +160,9 @@ def faire_evoluer():
                 ajouter_champ(tuile)
                 nb_champs += 1
                 tuile.update_i_demo(100)
+
+# ====================================================================================================
+
 
     # Créer le message de résultat
     if nb_villes > 0 or nb_champs > 0:
@@ -251,11 +255,19 @@ def main():
                         message = faire_evoluer()
 
         # Si on survole une tuile, on affiche ses infos
-        if tuile_survolee:
+        if tuile_survolee and tuile_survolee.get_type() == 'Ville':
             richesse = calculer_richesse(tuile_survolee)
-            i_demo = tuile_survolee.get_i_demo()
             type_tuile = tuile_survolee.get_type()
-            message = f"Type: {type_tuile} | Richesse du sol: {richesse} | Population: {i_demo}"
+            i_demo = tuile_survolee.get_i_demo()
+            population_totale = population_Ville_Total(tuile_survolee)
+
+            message = f"Type: {type_tuile} | Richesse du sol: {richesse} | Population case: {i_demo} | Population totale: {population_totale}"
+        else:
+            if tuile_survolee:
+                richesse = calculer_richesse(tuile_survolee)
+                type_tuile = tuile_survolee.get_type()
+                message = f"Type: {type_tuile} | Richesse du sol: {richesse}"
+
 
         # --- AFFICHAGE ---
         # fond d'écran

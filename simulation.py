@@ -33,6 +33,7 @@ def ajouter_ville(tile): # Ajoute une ville autour d'une case uniquement sur un 
         while random_tile.get_type() != 'Foret':
             random = randint(0,3)
             random_tile = tiles_en_croix[random]
+        random_tile.change_type('Ville')
 
     else:
         if un_champs_autour:
@@ -40,7 +41,7 @@ def ajouter_ville(tile): # Ajoute une ville autour d'une case uniquement sur un 
                 random = randint(0,3)
                 random_tile = tiles_en_croix[random]
 
-    random_tile.change_type('Ville')
+            random_tile.change_type('Ville')
 
 def analyse_richesse_du_sol(tile):
     indice_richesse = 0
@@ -58,4 +59,28 @@ def analyse_richesse_du_sol(tile):
         if tile.get_type() == 'Ville':
             indice_richesse -= 1
     return str(round(indice_richesse / 9 * 100,1)) + '%'
+
+# Fonction De Saël =============================================================
+
+def population_Ville_Total(tile):
+
+    tps = []               # Liste des tuiles déjà prise en compte
+    population_totale = 0
+    ville = [tile]         # Tuiles à voir
+    tps.append(tile)
+
+    while not ville == []: # tant que la liste liste n'est pas vide, ça ne s'arrete pas
+
+        tuile = ville.pop(0)
+
+        if tuile.type=='Ville':
+            population_totale += tuile.get_i_demo()           # on additionne l'indice domographique de chaque  ville
+            liste_voisin = tuile.get_tiles_objects_en_croix() # on cherche tout les voisin en haut, en bas, a droite, a gauche de notre ville
+
+            for voisin in liste_voisin:
+                if voisin is not None and voisin not in tps:  # on regarde si il y a bien un voisin et si il est pas deja  ranger dans notre liste  tps
+                    tps.append(voisin)
+                    ville.append(voisin)
+
+    return population_totale # on renvoi notre totale
 
