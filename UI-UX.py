@@ -110,9 +110,6 @@ def faire_evoluer():
                 a_des_forets = True
                 break # sort de la boucle dès qu'on trouve une Forêt
 
-        if not a_des_forets:
-            continue # passe à la tuile suivante si aucune Forêt n'est trouvée
-
         # Calculer la richesse
         richesse_texte = analyse_richesse_du_sol(tuile)
         richesse = float(richesse_texte.replace('%', ''))
@@ -129,7 +126,7 @@ def faire_evoluer():
                     if t.get_i_demo() == 1000:
                         ville_autour_deja_pleine = True
             if ville_autour == False or ville_autour_deja_pleine == True:
-                if nb_villes == 0:
+                if nb_villes == 0 and a_des_forets:
                     ajouter_ville(tuile)
                     nb_villes += 1
 
@@ -142,7 +139,7 @@ def faire_evoluer():
             if champs_autour == True:
                 tuile.update_i_demo(100)
 
-            else:
+            elif a_des_forets:
                 ajouter_champ(tuile)
                 nb_champs += 1
                 tuile.update_i_demo(100)
@@ -155,7 +152,7 @@ def faire_evoluer():
             if champs_autour >= 2:
                 tuile.update_i_demo(100)
 
-            else:
+            elif a_des_forets:
                 ajouter_champ(tuile)
                 nb_champs += 1
                 tuile.update_i_demo(100)
@@ -220,7 +217,7 @@ def main():
     pygame.display.set_caption("Simulation Evolution - Grille 3x3")
 
     # Créer les polices
-    police_tuile = pygame.font.SysFont('Arial', 20, bold=True)
+    police_tuile = pygame.font.SysFont('Arial', 14, bold=True)
     police_interface = pygame.font.SysFont('Arial', 24)
 
     # Créer le bouton "Tour Suivant"
