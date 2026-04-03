@@ -41,6 +41,9 @@ https://discord.gg/zhqbmj9F
 
 https://trello.com/b/jZ6AbsDO
 
+## Infos Mr.LEROY
+http://habitats-naturels.info/classification-eunis/
+
 ## 👥 Crédits
 
 ```python
